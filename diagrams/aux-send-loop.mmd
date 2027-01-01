@@ -1,23 +1,23 @@
 flowchart LR
-  Aux[Alesis AUX SEND]
-  RC1[BOSS RC-1]
-  Wah[Cry Baby]
-  Router[JOYO A/B/Bypass]
+  Aux["Alesis AUX SEND"]
+  RC1["BOSS RC-1"]
+  Wah["Cry Baby"]
+  Router["JOYO A/B/Bypass"]
 
   subgraph DIRTY[JOYO Send A DIRTY]
-    A[OD-1 -> BD-2 -> JB-2 -> MT-2w -> DS-1]
+    A["OD-1 -> BD-2 -> JB-2 -> MT-2w -> DS-1"]
   end
 
   subgraph SPACE[JOYO Send B SPACE]
-    SY1[SY-1]
-    SYLoop[SY-1 SEND: PH-3 -> TR-2]
-    LS2[LS-2 A+B MIX / BYPASS]
-    LoopA[LOOP A: SL-2 -> DD-8]
-    LoopB[LOOP B: TE-2 -> RE-2]
+    SY1["SY-1"]
+    SYLoop["SY-1 SEND: PH-3 -> TR-2"]
+    LS2["LS-2 A+B MIX / BYPASS"]
+    LoopA["LOOP A: SL-2 -> DD-8"]
+    LoopB["LOOP B: TE-2 -> RE-2"]
   end
 
-  Chorus[BOSS CH-1 Stereo]
-  Return[Alesis Return / Line Channel]
+  Chorus["BOSS CH-1 Stereo"]
+  Return["Alesis Return 1 and 2"]
 
   Aux --> RC1 --> Wah --> Router
   Router --> A --> Chorus

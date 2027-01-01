@@ -19,7 +19,7 @@ Readable **overview** diagrams derived from canonical YAML. If a diagram disagre
 Source: `diagrams/aux-send-loop.mmd` ← `data/routing.yaml` (`aux_send_loop`).
 
 ```mermaid
---8<-- "../diagrams/aux-send-loop.mmd"
+--8<-- "diagrams/aux-send-loop.mmd"
 ```
 
 **No audio from the looper?** → [Trace silence](trace-silence.md).
@@ -29,7 +29,7 @@ Source: `diagrams/aux-send-loop.mmd` ← `data/routing.yaml` (`aux_send_loop`).
 Source: `diagrams/midi-topology.mmd` ← `data/midi.yaml` (physical `connections` only).
 
 ```mermaid
---8<-- "../diagrams/midi-topology.mmd"
+--8<-- "diagrams/midi-topology.mmd"
 ```
 
 Thru5 **device-level** THRU fanout is CURRENT; individual THRU jack numbers are **not** tracked (Q-015, Stage 27). Controller switch maps are in [Controller mappings](controller-mappings.md), not in this diagram.

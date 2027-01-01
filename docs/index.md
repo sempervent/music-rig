@@ -79,3 +79,4 @@ Use these while standing at the desk:
 | [Known-good ops](known-good-ops.md) | Startup, shutdown, smoke test, reference jam |
 | [Stage 25 live validation](stage-25-live-validation.md) | Physical smoke / PB-B / MIDI / jam session |
 | [Inventory](inventory.md) | What is owned |
+

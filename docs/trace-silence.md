@@ -33,20 +33,20 @@ If all pass and still silent: note what you tried (`uv run rig session note "…
 
 ```mermaid
 flowchart TD
-  start([No audio from looper / RC-1])
-  start --> dry{Dry source heard on clean path or mixer?}
-  dry -->|No| fixsrc[Fix instrument preamp cable A/B/Y first]
-  dry -->|Yes| aux{AUX send up on that channel?}
-  aux -->|No| fixaux[Raise channel AUX and send master]
-  aux -->|Yes| rc1{RC-1 power loop playing volume OK?}
-  rc1 -->|No| fixrc1[Record loop engage PLAY check PSU]
-  rc1 -->|Yes| joyo{JOYO on intended A or B leg?}
-  joyo -->|No| fixjoyo[DIRTY vs SPACE see pedal chains]
-  joyo -->|Yes| ret{Alesis Return 1/2 up unmuted?}
-  ret -->|No| fixret[Raise return check CH-1 to return]
-  ret -->|Yes| kaoss{Expecting KAOSS not RC-1?}
-  kaoss -->|Yes| kpath[Use TASCAM OUT 3/4 to IN 15/16 path]
-  kaoss -->|No| note[One change at a time session note if still dead]
+  start(["No audio from looper / RC-1"])
+  start --> dry{"Dry source heard on clean path or mixer?"}
+  dry -->|No| fixsrc["Fix instrument preamp cable A/B/Y first"]
+  dry -->|Yes| aux{"AUX send up on that channel?"}
+  aux -->|No| fixaux["Raise channel AUX and send master"]
+  aux -->|Yes| rc1{"RC-1 power loop playing volume OK?"}
+  rc1 -->|No| fixrc1["Record loop engage PLAY check PSU"]
+  rc1 -->|Yes| joyo{"JOYO on intended A or B leg?"}
+  joyo -->|No| fixjoyo["DIRTY vs SPACE see pedal chains"]
+  joyo -->|Yes| ret{"Alesis Return 1/2 up unmuted?"}
+  ret -->|No| fixret["Raise return check CH-1 to return"]
+  ret -->|Yes| kaoss{"Expecting KAOSS not RC-1?"}
+  kaoss -->|Yes| kpath["Use TASCAM OUT 3/4 to IN 15/16 path"]
+  kaoss -->|No| note["One change at a time session note if still dead"]
 ```
 
 ## Related recovery
