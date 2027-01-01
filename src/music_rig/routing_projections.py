@@ -14,6 +14,12 @@ def _load_doc(data: dict[str, Any] | None = None) -> RoutingDocument:
     return routing_state.load_document()
 
 
+def _mermaid_node(node_id: str, label: str) -> str:
+    """Quote labels so Mermaid accepts '/', brackets, and other text."""
+    safe = label.replace('"', "'")
+    return f'{node_id}["{safe}"]'
+
+
 def _chain_lines(nodes: list[RoutingNode], *, indent: str = "  ") -> list[str]:
     if not nodes:
         return [f"{indent}(empty)"]
@@ -223,27 +229,37 @@ def render_aux_send_loop_mermaid(data: dict[str, Any] | None = None) -> str:
         if ls2 and ls2.mode:
             ls_mode = ls2.mode.replace("↔", "/")
 
+    return_label = "Alesis Return 1 and 2"
+    if aux:
+        main = aux.branches.get("main")
+        if main and main.nodes:
+            return_label = main.nodes[-1].label
+        elif aux.route_ref:
+            route = doc.routes.get(aux.route_ref) or {}
+            if route.get("to"):
+                return_label = str(route["to"])
+
     lines = [
         "flowchart LR",
-        "  Aux[Alesis AUX SEND]",
-        "  RC1[BOSS RC-1]",
-        "  Wah[Cry Baby]",
-        "  Router[JOYO A/B/Bypass]",
+        f"  {_mermaid_node('Aux', 'Alesis AUX SEND')}",
+        f"  {_mermaid_node('RC1', 'BOSS RC-1')}",
+        f"  {_mermaid_node('Wah', 'Cry Baby')}",
+        f"  {_mermaid_node('Router', 'JOYO A/B/Bypass')}",
         "",
         "  subgraph DIRTY[JOYO Send A DIRTY]",
-        f"    A[{dirty_chain or 'DIRTY'}]",
+        f"    {_mermaid_node('A', dirty_chain or 'DIRTY')}",
         "  end",
         "",
         "  subgraph SPACE[JOYO Send B SPACE]",
-        "    SY1[SY-1]",
-        f"    SYLoop[SY-1 SEND: {sy_loop or '…'}]",
-        f"    LS2[LS-2 {ls_mode}]",
-        f"    LoopA[LOOP A: {loop_a or '…'}]",
-        f"    LoopB[LOOP B: {loop_b or '…'}]",
+        f"    {_mermaid_node('SY1', 'SY-1')}",
+        f"    {_mermaid_node('SYLoop', 'SY-1 SEND: ' + (sy_loop or '…'))}",
+        f"    {_mermaid_node('LS2', 'LS-2 ' + ls_mode)}",
+        f"    {_mermaid_node('LoopA', 'LOOP A: ' + (loop_a or '…'))}",
+        f"    {_mermaid_node('LoopB', 'LOOP B: ' + (loop_b or '…'))}",
         "  end",
         "",
-        "  Chorus[BOSS CH-1 Stereo]",
-        "  Return[Alesis Return / Line Channel]",
+        f"  {_mermaid_node('Chorus', 'BOSS CH-1 Stereo')}",
+        f"  {_mermaid_node('Return', return_label)}",
         "",
         "  Aux --> RC1 --> Wah --> Router",
         "  Router --> A --> Chorus",

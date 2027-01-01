@@ -54,9 +54,15 @@ jobs:
           from pathlib import Path
           import yaml
 
-          for path in [Path("mkdocs.yml"), *sorted(Path("data").glob("*.yml")), *sorted(Path("data").glob("*.yaml"))]:
+          data_paths = [
+              *sorted(Path("data").glob("*.yml")),
+              *sorted(Path("data").glob("*.yaml")),
+          ]
+          for path in data_paths:
               with path.open("r", encoding="utf-8") as handle:
                   yaml.safe_load(handle)
+          # mkdocs.yml uses pymdownx !!python/name tags; validated by mkdocs build below.
+          assert Path("mkdocs.yml").is_file()
           PY
 
       - name: Build documentation site

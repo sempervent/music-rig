@@ -14,6 +14,12 @@ plugins:
   - search
 nav:
   - Home: index.md
+  - Studio ops:
+      - Jam now: jam-now.md
+      - Capture now: capture-now.md
+      - Trace silence: trace-silence.md
+      - Reconfigure safely: reconfigure-safely.md
+      - Signal & MIDI overview: studio-signal-overview.md
   - Current Routing: current-routing.md
   - Inventory: inventory.md
   - Patchbays: patchbays.md
@@ -35,8 +41,6 @@ nav:
   - Open Questions: open-questions.md
   - Operational readiness: operational-readiness.md
   - Known-good ops: known-good-ops.md
-  - Jam now: jam-now.md
-  - Capture now: capture-now.md
   - Stage 28 capture: stage-28-capture.md
   - Human handoff: human-handoff.md
   - Stage 25 live validation: stage-25-live-validation.md
@@ -45,7 +49,20 @@ nav:
   - Testing: testing.md
 markdown_extensions:
   - admonition
+  - attr_list
+  - md_in_html
   - toc:
       permalink: true
   - tables
   - fenced_code
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.snippets:
+      base_path: ['.']
+      check_paths: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
